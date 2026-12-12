@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Skyleaf — Rooftop Garden Care</title>
+<meta name="claude:search" content="A demo website for Skyleaf, a rooftop garden care service, with services, photo areas, care plans, sample testimonials, an enquiry form, WhatsApp buttons and a demo admin view.">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf9f4;--card:#fffefa;--ink:#252a25;--mut:#50594f;--line:#d9c9aa;--green:#356443;--char:#171d19;--sand:#ead6ad;--gold:#e9ad35;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#232524;--card:#2e3130;--ink:#f8f6f0;--mut:#bdbfb5;--line:#44463f;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#232524;--card:#2e3130;--ink:#f8f6f0;--mut:#bdbfb5;--line:#44463f;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.6 Figtree,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--char);z-index:11}
+h1,h2,h3,blockquote,.brand{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(48px,6.6vw,92px);line-height:1.04;letter-spacing:-.015em}
+h2{font-size:clamp(34px,4.2vw,52px);margin-bottom:48px;max-width:820px}
+h3{font-size:24px;margin-bottom:8px}
+p{text-wrap:pretty}
+a{color:inherit;text-decoration:none}
+.w{max-width:1200px;margin:0 auto;padding:0 24px}
+section,.hero,.strip{position:relative;clip-path:inset(0 -100vmax)}
+section,section.w{padding-top:96px;padding-bottom:96px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;display:flex;align-items:center;gap:24px;background:var(--char);color:#f8f6f0;padding:12px max(24px,calc((100% - 1152px)/2))}
+.brand{font-size:28px}
+nav{display:flex;gap:28px;margin-left:auto;font-size:16px;font-weight:500}
+nav a:hover,footer a:hover{color:var(--gold)}
+#menu{display:none;margin-left:auto;background:none;border:1px solid #f8f6f055;border-radius:8px;color:inherit;font:600 15px Figtree,sans-serif;padding:9px 14px;cursor:pointer}
+.btn{display:inline-block;font:600 16px Figtree,system-ui,sans-serif;padding:14px 28px;border:1px solid var(--gold);border-radius:99px;background:var(--gold);color:var(--char);cursor:pointer;transition:background-color .15s,transform .15s}
+.btn:hover{background:#f2c45d}.btn:active{transform:scale(.98)}
+.ghost{background:none;border-color:currentColor;color:inherit}.ghost:hover{background:#78a36a26}
+header .btn{padding:10px 20px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;padding-top:64px;padding-bottom:64px;background:var(--green);box-shadow:0 0 0 100vmax var(--green);color:#fffaf0}
+.lede{font-size:20px;color:#e6ecdf;max-width:440px;margin:24px 0 32px}
+.ph{position:relative;display:block;overflow:hidden;border-radius:14px;cursor:pointer;min-height:240px;background:#d8c7ac}
+.ph svg,.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph [fill="#4f7a52"]{fill:#78a36a}.ph [fill="#2f5c41"]{fill:#356443}.ph [fill="#b9694a"]{fill:#b77a3e}.ph [fill="#12352a"]{fill:#252a25}
+.ph span{position:absolute;right:12px;bottom:12px;font-size:13px;background:#fffdf9ee;color:#1c1f1d;padding:4px 12px;border-radius:99px;opacity:0}
+.ph:hover span,.ph:focus-within span{opacity:1}
+.ph:focus-within{outline:3px solid var(--gold);outline-offset:3px}
+.ph input{position:absolute;opacity:0;width:1px;height:1px}
+.tall{height:600px;border-radius:999px 999px 14px 14px}.tall span{right:50%;transform:translateX(50%)}
+.strip{display:grid;padding-bottom:24px;grid-template-columns:repeat(3,1fr);gap:16px;padding-top:24px;padding-bottom:24px;text-align:center;font:20px Marcellus,serif;border-bottom:1px solid var(--line);box-shadow:0 1px 0 0 var(--line)}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.g3 .ph{height:360px;margin-bottom:20px;border-radius:999px 999px 14px 14px}
+.g3 p,.sub{color:var(--mut)}
+#work{background:var(--char);box-shadow:0 0 0 100vmax var(--char);color:#f8f6f0}
+.gal{display:grid;grid-template-columns:2fr 1fr 1fr;grid-auto-rows:260px;gap:12px}
+.gal .ph:first-child{grid-row:span 2}
+.note{font-size:14px;opacity:.7;margin-top:16px}
+#how{background:var(--green);box-shadow:0 0 0 100vmax var(--green);color:#fffaf0}
+ol{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;counter-reset:s}
+ol li{counter-increment:s;border-top:1px solid #ffffff55;padding-top:20px}
+ol li::before{content:counter(s);display:block;font:40px Marcellus,serif;margin-bottom:12px}
+ol p{color:#e6ecdf}
+#plans{background:var(--sand);box-shadow:0 0 0 100vmax var(--sand);--ink:#2b2d2c;--mut:#4c4f45;--card:#fffdf9;--line:#d5c29c;color:var(--ink)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:32px;color:var(--ink)}
+#plans .box{display:flex;flex-direction:column;align-items:flex-start}
+.price{font:40px Marcellus,serif;margin:16px 0}.price small{font-size:18px}
+.box ul{margin:0 0 28px 18px;flex:1}
+#plans .pick{background:var(--char);color:#f8f6f0;border-color:var(--char)}#plans .pick p{color:#c9cdc0}
+blockquote{font-size:23px;line-height:1.4;margin-bottom:20px}
+section.faq{padding-top:0}.faq h2{margin-bottom:24px}
+#reviews .box:last-child{border-color:var(--line)}
+details{border-bottom:1px solid var(--line);padding:22px 0;max-width:820px}
+summary{cursor:pointer;font:22px Marcellus,serif}
+summary::marker{color:#4f8057}
+details p{margin-top:8px;color:var(--mut)}
+#enquire{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;background:var(--green);box-shadow:0 0 0 100vmax var(--green);color:#fffaf0}
+#enquire h2{margin-bottom:20px}#enquire .sub{color:#e6ecdf}
+#enquire form{color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:16px}
+input,select,textarea{display:block;width:100%;margin-top:6px;padding:12px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px}
+footer{background:var(--char);color:#f8f6f0;padding:64px 0 96px}
+footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:32px}
+footer p{opacity:.75}
+.float{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));box-shadow:0 4px 16px #0004;z-index:5;visibility:hidden;opacity:0;transition:opacity .2s}
+.float.show{visibility:visible;opacity:1}
+/* admin */
+#admin{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:100vh;font-size:16px}
+#admin aside{background:var(--char);color:#f8f6f0;padding:24px 16px;display:flex;flex-direction:column;gap:24px;min-width:0}
+#tabs button{display:flex;justify-content:space-between;width:100%;padding:10px 12px;margin-bottom:4px;border:0;border-radius:8px;background:none;color:inherit;font:inherit;cursor:pointer}
+#tabs .on{background:var(--green)}
+.am{padding:28px;min-width:0}
+.bar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:20px}
+.sm{font:600 15px Figtree,sans-serif;padding:10px 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.gold{background:var(--gold);border-color:var(--gold);color:var(--char)}
+#stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:16px}
+#stats div{background:var(--card);padding:12px 16px}
+#stats b{display:block;font:28px Marcellus,serif}
+#stats span{font-size:14px;color:var(--mut)}
+#q{margin:0 0 16px;background:var(--card)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:16px;align-items:start}
+.panel,#list{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.panel{padding:16px}
+.row{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;padding:12px 16px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.row+.row{border-top:1px solid var(--line)}
+p.row{display:block;cursor:auto}
+.row:hover{background:#78a36a24}
+.row small,.visit small{display:block;color:var(--mut)}
+.av{width:40px;height:40px;border-radius:50%;background:#78a36a44;display:grid;place-items:center;font-weight:600}
+.tag{font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;background:var(--gold);color:var(--char)}
+.Contacted{background:var(--sand)}.Scheduled{background:var(--green);color:#fff}.Done{background:#b9cdb7}
+.visit{padding:10px 0;border-top:1px solid var(--line);margin-top:8px}
+#drawer{position:fixed;top:0;bottom:0;right:0;width:min(420px,100%);overflow:auto;background:var(--card);padding:calc(24px + env(safe-area-inset-top,0px)) 24px calc(24px + env(safe-area-inset-bottom,0px));box-shadow:-8px 0 32px #0004;z-index:20}
+#drawer>.sm:first-child{float:right;margin:0 0 12px 12px}
+#drawer .cta{clear:both;margin:16px 0 24px}
+#drawer .box{border:0;padding:0;background:none;clear:both}
+@media(max-width:960px){#menu{display:block}header{gap:12px;padding-inline:16px}.brand{font-size:24px}nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--char);padding:4px 24px 16px}nav.open{display:flex}nav a{padding:10px 0}header .btn{padding:8px 14px;font-size:14px}.hero,#enquire{grid-template-columns:1fr;gap:40px}.tall{height:440px}.cols{grid-template-columns:1fr}}
+@media(max-width:760px){.g3{grid-template-columns:1fr}.gal{grid-template-columns:1fr 1fr;grid-auto-rows:180px}.gal .ph:first-child{grid-column:span 2}.gal .ph{min-height:0}ol{grid-template-columns:1fr 1fr}.strip{grid-template-columns:1fr;gap:4px;font-size:18px}section,section.w{padding-top:64px;padding-bottom:64px}section.faq{padding-top:0}.two{grid-template-columns:1fr}#admin{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}#tabs{display:flex;overflow-x:auto;gap:4px}#tabs button{width:auto;gap:8px;white-space:nowrap}.am{padding:16px}#stats{grid-template-columns:1fr 1fr}}
+.no-photos .ph img,.no-photos .ph span{display:none}
+.switch{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0;padding:0 12px;cursor:pointer}
+.switch input{appearance:none;width:40px;height:24px;margin:0;padding:2px;flex:none;border:0;border-radius:99px;background:#666a63;cursor:pointer}
+.switch input::before{content:"";display:block;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .15s}
+.switch input:checked{background:var(--gold)}.switch input:checked::before{transform:translateX(16px)}
+</style>
+</head>
+<body>
+<header><a class="brand" href="#top">Skyleaf</a><button id="menu" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav"><a href="#services">Services</a><a href="#work">Gardens</a><a href="#how">How it works</a><a href="#plans">Plans</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a></nav><a class="btn" href="#enquire">Book a visit</a></header>
+
+<div id="site">
+<main>
+<div class="w hero" id="top">
+<div>
+<h1>Your rooftop, kept green.</h1>
+<p class="lede">Gardeners who climb the stairs so you don’t have to think about watering, pests or the summer sun.</p>
+<div class="cta"><a class="btn wa">Chat on WhatsApp</a><a class="btn ghost" href="#enquire">Request a garden visit</a></div>
+</div>
+<label class="ph tall" data-k="hero"></label>
+</div>
+
+<div class="w strip"><div>Scheduled care visits</div><div>Plants suited to open roofs</div><div>Drainage checked every time</div></div>
+
+<section class="w" id="services">
+<h2>Everything your garden needs, under one open sky</h2>
+<div class="g3">
+<div><label class="ph" data-k="s1"></label><h3>Regular upkeep</h3><p>Pruning, weeding, watering checks and a proper sweep before we leave.</p></div>
+<div><label class="ph" data-k="s2"></label><h3>Plant health</h3><p>Soil feeding, repotting and pest control for plants that live in full sun and wind.</p></div>
+<div><label class="ph" data-k="s3"></label><h3>New garden setup</h3><p>Planters, drip lines and shade nets, planned around your roof’s space and light.</p></div>
+</div>
+</section>
+
+<section class="w" id="work">
+<h2>Terraces worth climbing up to</h2>
+<div class="gal"><label class="ph" data-k="g1"></label><label class="ph" data-k="g2"></label><label class="ph" data-k="g3"></label><label class="ph" data-k="g4"></label><label class="ph" data-k="g5"></label></div><p class="note">Stock photos for illustration</p>
+</section>
+
+<section class="dark" id="how"><div class="w">
+<h2>From first message to first bloom</h2>
+<ol><li><h3>Say hello</h3><p>Message us or send the form.</p></li><li><h3>We visit</h3><p>We look at your plants, soil, sun and drainage.</p></li><li><h3>You get a plan</h3><p>A clear visit schedule and price before we start.</p></li><li><h3>We tend</h3><p>Regular visits, with a photo update after each.</p></li></ol>
+</div></section>
+
+<section class="w" id="plans">
+<h2>Choose how often we drop by</h2>
+<div class="g3">
+<div class="box"><h3>Sprout</h3><p>For balconies and small terraces</p><div class="price">₹1,499<small>/month</small></div><ul><li>2 visits a month</li><li>Pruning and weeding</li><li>Watering check</li></ul><a class="btn ghost" data-p="Sprout plan" href="#enquire">Choose Sprout</a></div>
+<div class="box pick"><h3>Bloom</h3><p>Our suggestion for most rooftops</p><div class="price">₹2,799<small>/month</small></div><ul><li>Weekly visits</li><li>Feeding and pest control</li><li>Photo update each visit</li></ul><a class="btn" data-p="Bloom plan" href="#enquire">Choose Bloom</a></div>
+<div class="box"><h3>Canopy</h3><p>For large or showpiece gardens</p><div class="price">₹4,999<small>/month</small></div><ul><li>2 visits a week</li><li>Irrigation upkeep</li><li>Seasonal replanting plan</li></ul><a class="btn ghost" data-p="Canopy plan" href="#enquire">Choose Canopy</a></div>
+</div>
+</section>
+
+<section class="w" id="reviews">
+<h2>Notes from happy rooftops</h2>
+<div class="g3">
+<div class="box"><blockquote>“My tomatoes finally survived May. I just enjoy my evening tea up there now.”</blockquote><p>Ananya R., sample review</p></div>
+<div class="box"><blockquote>“They spotted a blocked drain before the monsoon. That alone was worth it.”</blockquote><p>Vikram S., sample review</p></div>
+<div class="box"><blockquote>“On time, tidy, and they explain what each plant needs.”</blockquote><p>Farah K., sample review</p></div>
+</div>
+</section>
+
+<section class="w faq" id="faq">
+<h2>Good to know</h2>
+<details><summary>Do I need to be home during visits?</summary><p>Only for the first one. After that, roof access is enough.</p></details>
+<details><summary>Do you bring tools and soil?</summary><p>We bring tools. Soil, feed and new plants are quoted before we buy them.</p></details>
+<details><summary>Can you rescue a neglected garden?</summary><p>Yes. We start with a one-time cleanup and tell you honestly what can be saved.</p></details>
+</section>
+
+<section class="w" id="enquire">
+<div><h2>Let’s bring your roof back to life</h2><p class="sub">Share a few details and we’ll arrange a visit. In a hurry? Message us directly.</p><a class="btn wa" style="margin-top:24px">Chat on WhatsApp</a></div>
+<form id="f" class="box">
+<div class="two"><label>Your name<input name="name" required maxlength="60"></label><label>Phone number<input name="phone" type="tel" required pattern="[0-9+ \-]{8,18}"></label></div>
+<label>Area or locality<input name="area" required maxlength="80"></label>
+<label>What do you need?<select name="need" id="need"><option>Regular maintenance</option><option>Sprout plan</option><option>Bloom plan</option><option>Canopy plan</option><option>One-time cleanup</option><option>New garden setup</option></select></label>
+<label>Anything else? (optional)<textarea name="note" rows="3" maxlength="500"></textarea></label>
+<button class="btn">Send enquiry</button>
+<p id="msg" role="status" style="margin-top:14px;font-weight:600"></p>
+</form>
+</section>
+</main>
+<a class="btn wa float">WhatsApp</a>
+</div>
+
+<main id="admin" hidden>
+<aside><div class="brand">Skyleaf</div><div id="tabs"></div><label class="switch">Show photos<input type="checkbox" id="photos" role="switch" checked></label><a href="#top">← View website</a></aside>
+<div class="am">
+<div class="bar"><div><h3>Enquiries</h3><p class="sub" id="today"></p></div><div class="cta"><button class="sm" id="csv">Export CSV</button><button class="sm gold" id="add">+ Add enquiry</button></div></div>
+<div id="stats"></div>
+<input id="q" type="search" placeholder="Search name, area, phone or service" aria-label="Search enquiries">
+<div class="cols"><div id="list"></div><div class="panel"><b>Upcoming visits</b><div id="visits"></div></div></div>
+</div>
+<div id="drawer" hidden></div>
+</main>
+
+<footer class="dark"><div class="w"><div><div class="brand">Skyleaf</div><p>Rooftop garden care</p></div><div><p>Monday to Saturday, 7 am to 6 pm</p><a class="wa">WhatsApp us</a><br><a href="#admin">Owner login</a></div></div></footer>
+
+<script>
+const WA='910000000000'; // client's WhatsApp number: country code + number
+const $=s=>document.querySelector(s),all=s=>document.querySelectorAll(s);
+const link=(n,t)=>'https://wa.me/'+n+'?text='+encodeURIComponent(t);
+all('.wa').forEach(a=>{a.href=link(WA,'Hi Skyleaf, I need help with my rooftop garden.');a.target='_blank';a.rel='noopener'});
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+
+const PHOTOS={hero:[6738992,'Potted plants on a sunny rooftop'],s1:[4750270,'Watering plants with a can'],s2:[2946342,'Healthy green foliage beside clay tiles'],s3:[9547676,'Planted rooftop garden with flowers'],g1:[33073560,'Leafy rooftop terrace'],g2:[16079218,'Sunlit terrace with greenery'],g3:[4894632,'Gardener watering plants'],g4:[32341089,'Rooftop garden on an apartment building'],g5:[15241687,'Terraces filled with plants']};
+// photo areas: stock photo, drawing as fallback, or your own upload
+all('.ph').forEach((p,i)=>{
+  const k='skyleaf-ph-'+p.dataset.k,x=(i%3)*28;
+  p.innerHTML=`<svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="#4f7a52"><circle cx="${45+x}" cy="125" r="30"/><ellipse cx="${160-x}" cy="100" rx="17" ry="58"/></g><g fill="#2f5c41"><circle cx="${28+x}" cy="147" r="18"/><circle cx="105" cy="150" r="22"/></g><path fill="#b9694a" d="M${22+x} 145h50l-7 40h-36zM80 160h50l-6 25H86zM${140-x} 148h40l-5 37h-30z"/><path fill="#12352a" d="M0 183h200v17H0z"/></svg><span>Change photo</span><input type="file" accept="image/*" aria-label="Add a photo">`;
+  const [id,alt]=PHOTOS[p.dataset.k];
+  const show=(src,label)=>{const im=new Image();im.alt=label;im.onload=()=>{const cur=p.querySelector('img');if(cur&&cur.dataset.own&&!label.startsWith('Your'))return;if(label.startsWith('Your'))im.dataset.own=1;p.querySelector('img')?.remove();p.querySelector('svg').after(im)};im.src=src};
+  show(`https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1200`,alt);
+  const old=load(k);if(old)show(old,'Your garden photo');
+  p.querySelector('input').onchange=e=>{
+    const file=e.target.files[0];if(!file)return;
+    const im=new Image(),url=URL.createObjectURL(file);
+    im.onload=()=>{const r=Math.min(1,1000/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*r;c.height=im.height*r;c.getContext('2d').drawImage(im,0,0,c.width,c.height);const data=c.toDataURL('image/jpeg',.8);show(data,'Your garden photo');save(k,data);URL.revokeObjectURL(url)};
+    im.src=url;
+  };
+});
+
+let leads=load('skyleaf-leads2',[
+ ['Meera','Lake View Road','Bloom plan','Leaves turning yellow','New'],
+ ['Rohit','Hill Colony','New garden setup','Empty 600 sq ft terrace','New'],
+ ['Arjun','Green Park','One-time cleanup','','Contacted'],
+ ['Sana','Station Road','Canopy plan','Drip line leaking','Scheduled','2026-12-15'],
+ ['David','Palm Enclave','Sprout plan','','Scheduled','2026-12-18'],
+ ['Priya','Temple Street','Regular maintenance','','Done']
+].map(([name,area,need,note,status,visit],i)=>({id:i+1,name:name+' (sample)',phone:'900000000'+(i+1),area,need,note,status,visit})));
+$('#f').onsubmit=e=>{
+  e.preventDefault();
+  leads.unshift({...Object.fromEntries(new FormData(e.target)),id:Date.now(),status:'New'});
+  save('skyleaf-leads2',leads);e.target.reset();
+  $('#msg').textContent='Thank you. Your enquiry is in, and we’ll be in touch soon.';
+};
+all('[data-p]').forEach(a=>a.onclick=()=>$('#need').value=a.dataset.p);
+
+const el=(t,text,c)=>{const x=document.createElement(t);x.textContent=text??'';if(c)x.className=c;return x};
+const STAT=['New','Contacted','Scheduled','Done'];
+let tab='All',sure=false;
+const keep=()=>save('skyleaf-leads2',leads);
+const phone=d=>{let n=d.phone.replace(/\D/g,'');return n.length===10?'91'+n:n};
+const day=v=>new Date(v+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'});
+function admin(){
+  $('#today').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'});
+  const count=v=>v==='All'?leads.length:leads.filter(d=>d.status===v).length;
+  $('#tabs').replaceChildren(...['All',...STAT].map(v=>{const b=el('button','',v===tab?'on':'');b.append(el('span',v),el('span',count(v)));b.onclick=()=>{tab=v;admin()};return b}));
+  $('#stats').replaceChildren(...[['All','Total enquiries'],['New','Waiting for reply'],['Scheduled','Visits booked'],['Done','Completed']].map(([k,t])=>{const d=el('div');d.append(el('b',count(k)),el('span',t));return d}));
+  const q=$('#q').value.toLowerCase();
+  const shown=leads.filter(d=>(tab==='All'||d.status===tab)&&[d.name,d.area,d.phone,d.need].join(' ').toLowerCase().includes(q));
+  $('#list').replaceChildren(...shown.map(d=>{const r=el('button','','row'),m=el('span');m.append(el('b',d.name),el('small',d.need+', '+d.area));r.append(el('span',d.name[0],'av'),m,el('span',d.status,'tag '+d.status));r.onclick=()=>open(d);return r}));
+  if(!shown.length)$('#list').append(el('p','No enquiries match. Try another filter or search.','row'));
+  const v=leads.filter(d=>d.visit&&d.status!=='Done').sort((a,b)=>a.visit.localeCompare(b.visit));
+  $('#visits').replaceChildren(...v.map(d=>{const x=el('div','','visit');x.append(el('b',day(d.visit)),el('small',d.name+', '+d.area));return x}));
+  if(!v.length)$('#visits').append(el('p','Set a visit date on an enquiry to see it here.','sub'));
+}
+function open(d){
+  const w=$('#drawer');sure=false;w.hidden=false;
+  const close=el('button','Close','sm');close.onclick=()=>w.hidden=true;
+  const acts=el('div','','cta'),wa=el('a','WhatsApp','sm gold'),call=el('a','Call','sm');
+  wa.href=link(phone(d),'Hi '+d.name+', this is Skyleaf.');wa.target='_blank';wa.rel='noopener';call.href='tel:+'+phone(d);acts.append(wa,call);
+  const field=(t,node,key)=>{const l=el('label',t);node.value=d[key]||'';node.onchange=()=>{d[key]=node.value;keep();admin()};l.append(node);return l};
+  const st=el('select');STAT.forEach(v=>st.add(new Option(v)));
+  const date=el('input');date.type='date';
+  const notes=el('textarea');notes.rows=4;
+  const del=el('button','Delete enquiry','sm');del.onclick=()=>{if(!sure){sure=true;del.textContent='Tap again to delete';return}leads=leads.filter(l=>l!==d);keep();w.hidden=true;admin()};
+  w.replaceChildren(close,el('h3',d.name),el('p',d.phone+', '+d.area),el('p',d.need+(d.note?': '+d.note:''),'sub'),acts,field('Status',st,'status'),field('Visit date',date,'visit'),field('Private notes',notes,'private'),del);close.focus();
+}
+function addNew(){
+  const w=$('#drawer');w.hidden=false;
+  const f=$('#f').cloneNode(true);f.id='';f.className='';f.querySelector('#msg').remove();f.querySelector('button').textContent='Save enquiry';
+  const c=el('button','Cancel','sm');c.onclick=()=>w.hidden=true;
+  f.onsubmit=e=>{e.preventDefault();leads.unshift({...Object.fromEntries(new FormData(f)),id:Date.now(),status:'New'});keep();w.hidden=true;admin()};
+  w.replaceChildren(c,el('h3','New enquiry'),f);f.reset();
+}
+$('#add').onclick=addNew;$('#q').oninput=admin;
+$('#csv').onclick=async()=>{
+  const cols=['name','phone','area','need','note','status','visit','private'];
+  const data=[cols,...leads.map(d=>cols.map(k=>d[k]||''))].map(r=>r.map(v=>'"'+String(v).replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')+'"').join(',')).join('\n');
+  const filename='skyleaf-enquiries.csv';
+  try{
+    if(window.claude){const dl=await claude.use('downloads');if(dl)await dl.save({filename,data});return}
+    const a=el('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/csv'}));a.download=filename;a.click();
+  }catch(e){}
+};
+function route(){
+  const a=location.hash==='#admin';
+  $('#admin').hidden=!a;$('#site').hidden=a;$('body>header').hidden=a;$('#menu').setAttribute('aria-expanded',false);$('#nav').classList.remove('open');$('body>footer').hidden=a;$('#drawer').hidden=true;
+  if(a){admin();scrollTo(0,0)}else{const t=location.hash&&document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView()}
+}
+const sw=$('#photos');
+const setPhotos=on=>{sw.checked=on;document.body.classList.toggle('no-photos',!on);$('.note').hidden=!on};
+sw.onchange=()=>{setPhotos(sw.checked);save('skyleaf-photos',sw.checked)};
+setPhotos(load('skyleaf-photos',true));
+const nav=$('#nav'),menu=$('#menu');
+const setMenu=o=>{nav.classList.toggle('open',o);menu.setAttribute('aria-expanded',o)};
+menu.onclick=()=>setMenu(!nav.classList.contains('open'));
+nav.onclick=()=>setMenu(false);
+addEventListener('scroll',()=>$('.float').classList.toggle('show',scrollY>$('.hero').offsetHeight),{passive:true});
+addEventListener('keydown',e=>{if(e.key==='Escape'){setMenu(false);$('#drawer').hidden=true}});
+addEventListener('hashchange',route);route();
+</script>
+</body>
+</html>
