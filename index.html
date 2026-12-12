@@ -307,7 +307,7 @@ function route(){
 const sw=$('#photos');
 const setPhotos=on=>{sw.checked=on;document.body.classList.toggle('no-photos',!on);$('.note').hidden=!on};
 sw.onchange=()=>{setPhotos(sw.checked);save('skyleaf-photos',sw.checked)};
-setPhotos(load('skyleaf-photos',true));
+setPhotos(load('skyleaf-photos',false));
 const nav=$('#nav'),menu=$('#menu');
 const setMenu=o=>{nav.classList.toggle('open',o);menu.setAttribute('aria-expanded',o)};
 menu.onclick=()=>setMenu(!nav.classList.contains('open'));
